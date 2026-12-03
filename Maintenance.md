@@ -12,12 +12,17 @@ $ fvm use <flutter_version>
 $ fvm dart create --template package <template_name>
 ```
 
-3. Update version in `brick.yaml` .
+3. Overwrite package files.
+```console
+$ fvm dart pub upgrade --major-versions
+```
+
+4. Update version in `brick.yaml` .
 ```yaml
 version: x.y.z+v{{ major }}.{{ minor }}
 ```
 
-4. Add a tag and push to remote.
+5. Add a tag and push to remote.
 ```console
 $ git tag dart-v<major>.<minor>
 ```
@@ -33,12 +38,17 @@ $ fvm use <flutter_version>
 $ fvm flutter create --org com.github.nagakuta --template plugin --platform android,ios,web <template_name>
 ```
 
-3. Update version in `brick.yaml` .
+3. Overwrite plugin files.
+```console
+$ fvm flutter pub upgrade --major-versions
+```
+
+4. Update version in `brick.yaml` .
 ```yaml
 version: x.y.z+v{{ major }}.{{ minor }}.{{ patch }}
 ```
 
-4. Add a tag and push to remote.
+5. Add a tag and push to remote.
 ```console
 $ git tag flutter-v<major>.<minor>.<patch>
 ```
